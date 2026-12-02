@@ -1,5 +1,7 @@
 # Event Ticketing API
 
+[GitHub repository](https://github.com/ItumelengMphuti/enterprise-microservice)
+
 A Django REST Framework service for venues, seats, events, event seat offerings,
 and ticket reservations. It uses PostgreSQL and runs locally with Docker Compose.
 An event and its seats have a many-to-many relationship through `EventSeat`,
@@ -181,7 +183,7 @@ development requirements and run:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
-python -m flake8 config core events reservations manage.py --max-line-length=88 --extend-ignore=E203,W503 --extend-exclude='*/migrations/*'
+python -m flake8 config core events reservations venues manage.py --max-line-length=88 --extend-ignore=E203,W503 --extend-exclude='*/migrations/*'
 python manage.py check
 python manage.py migrate
 python -m coverage run --source=venues,events,reservations,core manage.py test

@@ -81,6 +81,27 @@ class SeatSerializerTests(TestCase):
         self.assertFalse(serializer.is_valid())
         self.assertIn("non_field_errors", serializer.errors)
 
+    def test_duplicate_seat_number_zero_is_rejected(self):
+        Seat.objects.create(
+            venue=self.venue,
+            row_label="B",
+            seat_number=0,
+        )
+        serializer = SeatSerializer(
+            data={
+                "venue": self.venue.id,
+                "row_label": "B",
+                "seat_number": 0,
+            }
+        )
+
+        self.assertFalse(serializer.is_valid())
+        self.assertIn("non_field_errors", serializer.errors)
+        self.assertIn(
+            "This seat location already exists at this venue.",
+            serializer.errors["non_field_errors"],
+        )
+
     def test_unique_seat_location_is_valid(self):
         serializer = SeatSerializer(
             data={

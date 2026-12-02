@@ -31,3 +31,8 @@ class ReservationSerializer(serializers.ModelSerializer):
             )
 
         return event_seat
+
+
+class ReservationUpdateSerializer(ReservationSerializer):
+    class Meta(ReservationSerializer.Meta):
+        read_only_fields = ["id", "user", "reserved_at"]

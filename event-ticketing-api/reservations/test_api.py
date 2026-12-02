@@ -208,6 +208,11 @@ class ReservationAPITests(APITestCase):
             format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_200_OK)
+        updated_reservation = Reservation.objects.get(id=reservation_id)
+        self.assertEqual(
+            updated_reservation.status,
+            Reservation.Status.CANCELLED,
+        )
 
         response = self.client.delete(
             f"{self.reservation_url}{reservation_id}/"

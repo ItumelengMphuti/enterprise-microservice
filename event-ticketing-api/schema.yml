@@ -392,13 +392,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Reservation'
+              $ref: '#/components/schemas/ReservationUpdate'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/Reservation'
+              $ref: '#/components/schemas/ReservationUpdate'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/Reservation'
+              $ref: '#/components/schemas/ReservationUpdate'
         required: true
       security:
       - jwtAuth: []
@@ -408,7 +408,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Reservation'
+                $ref: '#/components/schemas/ReservationUpdate'
           description: ''
     patch:
       operationId: reservations_partial_update
@@ -424,13 +424,13 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatchedReservation'
+              $ref: '#/components/schemas/PatchedReservationUpdate'
           application/x-www-form-urlencoded:
             schema:
-              $ref: '#/components/schemas/PatchedReservation'
+              $ref: '#/components/schemas/PatchedReservationUpdate'
           multipart/form-data:
             schema:
-              $ref: '#/components/schemas/PatchedReservation'
+              $ref: '#/components/schemas/PatchedReservationUpdate'
       security:
       - jwtAuth: []
       - cookieAuth: []
@@ -439,7 +439,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Reservation'
+                $ref: '#/components/schemas/ReservationUpdate'
           description: ''
     delete:
       operationId: reservations_destroy
@@ -1075,7 +1075,7 @@ components:
           type: string
           format: decimal
           pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
-    PatchedReservation:
+    PatchedReservationUpdate:
       type: object
       properties:
         id:
@@ -1087,10 +1087,7 @@ components:
         event_seat:
           type: integer
         status:
-          allOf:
-          - $ref: '#/components/schemas/ReservationStatusEnum'
-          readOnly: true
-          default: PENDING
+          $ref: '#/components/schemas/StatusC10Enum'
         reserved_at:
           type: string
           format: date-time
@@ -1137,9 +1134,8 @@ components:
           type: integer
         status:
           allOf:
-          - $ref: '#/components/schemas/ReservationStatusEnum'
+          - $ref: '#/components/schemas/StatusC10Enum'
           readOnly: true
-          default: PENDING
         reserved_at:
           type: string
           format: date-time
@@ -1150,16 +1146,28 @@ components:
       - reserved_at
       - status
       - user
-    ReservationStatusEnum:
-      enum:
-      - PENDING
-      - CONFIRMED
-      - CANCELLED
-      type: string
-      description: |-
-        * `PENDING` - Pending
-        * `CONFIRMED` - Confirmed
-        * `CANCELLED` - Cancelled
+    ReservationUpdate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+        event_seat:
+          type: integer
+        status:
+          $ref: '#/components/schemas/StatusC10Enum'
+        reserved_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - event_seat
+      - id
+      - reserved_at
+      - user
     Seat:
       type: object
       properties:
@@ -1180,6 +1188,16 @@ components:
       - row_label
       - seat_number
       - venue
+    StatusC10Enum:
+      enum:
+      - PENDING
+      - CONFIRMED
+      - CANCELLED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `CONFIRMED` - Confirmed
+        * `CANCELLED` - Cancelled
     TokenObtainPair:
       type: object
       properties:

@@ -9,7 +9,10 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, OpenApiParameter
 
 from .models import Reservation
-from .serializers import ReservationSerializer
+from .serializers import (
+    ReservationSerializer,
+    ReservationUpdateSerializer,
+)
 
 
 @extend_schema(
@@ -24,6 +27,11 @@ from .serializers import ReservationSerializer
 class ReservationViewSet(viewsets.ModelViewSet):
     serializer_class = ReservationSerializer
     permission_classes = [IsAuthenticated]
+
+    def get_serializer_class(self):
+        if self.action in ["update", "partial_update"]:
+            return ReservationUpdateSerializer
+        return super().get_serializer_class()
 
     def get_queryset(self):
         # Staff can view all reservations.

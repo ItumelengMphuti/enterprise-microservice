@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: event-ticketing-api
 
     services:
       postgres:
@@ -52,7 +55,7 @@ jobs:
 
       - name: Lint Python code
         run: >-
-          python -m flake8 config core events reservations manage.py
+          python -m flake8 config core events reservations venues manage.py
           --max-line-length=88
           --extend-ignore=E203,W503
           --extend-exclude=*/migrations/*
@@ -71,4 +74,3 @@ jobs:
 
       - name: Build Docker image
         run: docker build --tag event-ticketing-api:ci .
-        working-directory: event-ticketing-api
